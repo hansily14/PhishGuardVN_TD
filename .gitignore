@@ -1,33 +1,42 @@
 
-# Python Environment
+# Python virtual environments
 .venv/
 .venv312/
 venv/
 env/
+
+# Python cache
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
 
 # Jupyter Notebook
 .ipynb_checkpoints/
 
-# Sensitive Information
+# IDE
+.vscode/
+.idea/
+
+# Sensitive information
 .env
 .env.*
 !.env.example
+
+# Databases
 *.db
 *.sqlite3
 
-# Large Datasets
+# Large datasets
 *.zip
 datasets/
 upload/
 
-# IDE & Logs
-.vscode/
-.idea/
+# Logs
 *.log
 
-# Large Machine Learning Models
+# Large AI model weights
 *.safetensors
 *.bin
 *.pt
