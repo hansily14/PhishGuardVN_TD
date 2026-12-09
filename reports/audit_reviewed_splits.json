@@ -1,0 +1,119 @@
+{
+  "audit": "reviewed_dataset_split_consistency",
+  "files": [
+    {
+      "file": "text_3class_labeled.csv",
+      "sha256": "bee95bde75d17a42c805070e7f8bb32e87333c75f859f0d03489d9db6a6b3f9d",
+      "rows": 1736,
+      "splits": {
+        "train": 1247,
+        "validation": 248,
+        "test": 241
+      },
+      "label_status": {
+        "provided": 1736
+      },
+      "duplicate_sample_ids": 0,
+      "duplicate_normalized_text_total": 0,
+      "cross_split_group_ids": 0,
+      "cross_split_exact_normalized_text": 0,
+      "near_duplicate_review": {
+        "threshold": 0.88,
+        "pairs": {
+          "train__validation": 0,
+          "train__test": 0,
+          "validation__test": 0
+        },
+        "examples_by_id_only": {
+          "train__validation": [],
+          "train__test": [],
+          "validation__test": []
+        },
+        "interpretation": "Các cặp cần rà soát, không khẳng định rò rỉ khi chưa kiểm tra nguồn/nhãn."
+      },
+      "limitations": [
+        "Không chứng minh nhãn gold hoặc Cohen Kappa",
+        "Không xác minh quan hệ 2.991/5.982 chỉ từ CSV đã xử lý"
+      ],
+      "class_counts_by_split": {
+        "test | Legitimate": 136,
+        "test | Phishing/Scam": 3,
+        "test | Spam/Advertisement": 102,
+        "train | Legitimate": 661,
+        "train | Phishing/Scam": 32,
+        "train | Spam/Advertisement": 554,
+        "validation | Legitimate": 131,
+        "validation | Phishing/Scam": 6,
+        "validation | Spam/Advertisement": 111
+      }
+    },
+    {
+      "file": "se_gold_labeled.csv",
+      "sha256": "c9da1057d0642d562a15807b0f242c68237f9ec0ed55165a402a60bd48e712ad",
+      "rows": 700,
+      "splits": {
+        "train": 487,
+        "test": 110,
+        "validation": 103
+      },
+      "label_status": {
+        "provided": 700
+      },
+      "duplicate_sample_ids": 0,
+      "duplicate_normalized_text_total": 0,
+      "cross_split_group_ids": 0,
+      "cross_split_exact_normalized_text": 0,
+      "near_duplicate_review": {
+        "threshold": 0.88,
+        "pairs": {
+          "train__validation": 1,
+          "train__test": 0,
+          "validation__test": 0
+        },
+        "examples_by_id_only": {
+          "train__validation": [
+            {
+              "sample_a": "COM_935",
+              "sample_b": "COM_849",
+              "cosine_similarity": 0.88185
+            }
+          ],
+          "train__test": [],
+          "validation__test": []
+        },
+        "interpretation": "Các cặp cần rà soát, không khẳng định rò rỉ khi chưa kiểm tra nguồn/nhãn."
+      },
+      "limitations": [
+        "Không chứng minh nhãn gold hoặc Cohen Kappa",
+        "Không xác minh quan hệ 2.991/5.982 chỉ từ CSV đã xử lý"
+      ],
+      "positive_by_label_and_split": {
+        "train | impersonation": 6,
+        "train | urgency_fear": 43,
+        "train | reward_benefit": 176,
+        "train | sensitive_info": 14,
+        "train | financial_request": 30,
+        "train | link_login_install": 103,
+        "validation | impersonation": 3,
+        "validation | urgency_fear": 4,
+        "validation | reward_benefit": 43,
+        "validation | sensitive_info": 4,
+        "validation | financial_request": 5,
+        "validation | link_login_install": 32,
+        "test | impersonation": 1,
+        "test | urgency_fear": 10,
+        "test | reward_benefit": 36,
+        "test | sensitive_info": 4,
+        "test | financial_request": 9,
+        "test | link_login_install": 31
+      }
+    }
+  ],
+  "source_notes": {
+    "full_dataset.csv": "2.991 mẫu theo tài liệu của chính bộ dữ liệu nguồn (docs/SMS_SOURCE_README.md)",
+    "5982": "Chưa có bản ghi nguồn độc lập trong bộ hồ sơ này; không diễn giải thành số mẫu duy nhất.",
+    "binary_after_cleanup": 2436,
+    "three_class_experiment": 1736,
+    "se_experiment": 700
+  }
+}

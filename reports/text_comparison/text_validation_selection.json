@@ -1,0 +1,78 @@
+{
+  "task": "binary_source_sms_Legitimate_vs_SpamScam",
+  "label_mapping": {
+    "0": "Legitimate",
+    "1": "Spam/Scam"
+  },
+  "not_three_class_phishing_classifier": true,
+  "seed": 42,
+  "n_splits": {
+    "train": 1716,
+    "validation": 376,
+    "test": 344
+  },
+  "no_cross_split_group_overlap": true,
+  "selected_on": "validation_only",
+  "selected_text_model": "TFIDF_LR",
+  "selected_threshold": 0.5199999999999999,
+  "validation_metrics": {
+    "TFIDF_LR": {
+      "validation": {
+        "precision": 0.972972972972973,
+        "recall": 0.9230769230769231,
+        "f1": 0.9473684210526315,
+        "fpr": 0.011583011583011582,
+        "pr_auc": 0.9839585391678176,
+        "brier": 0.04839900757254548,
+        "threshold": 0.5199999999999999,
+        "confusion_matrix": [
+          [
+            256,
+            3
+          ],
+          [
+            9,
+            108
+          ]
+        ],
+        "n": 376
+      },
+      "model_type": "TFIDF_LR",
+      "trained": true
+    },
+    "XLMR_binary": {
+      "validation": {
+        "precision": 0.9180327868852459,
+        "recall": 0.9572649572649573,
+        "f1": 0.9372384937238494,
+        "fpr": 0.03861003861003861,
+        "pr_auc": 0.9771752276686528,
+        "brier": 0.039138350281601196,
+        "threshold": 0.31999999999999995,
+        "confusion_matrix": [
+          [
+            249,
+            10
+          ],
+          [
+            5,
+            112
+          ]
+        ],
+        "n": 376
+      },
+      "model_type": "XLM_RoBERTa",
+      "trained": true
+    }
+  },
+  "test_evaluated": false,
+  "baseline_artifact": "C:\\Users\\ASUS\\OneDrive - sad\\Documents\\Han\\DATN\\PhishGuardVN\\PhishGuardVN_TD\\models\\text_comparison\\tfidf_lr_candidate.joblib",
+  "xlmr_checkpoint": "C:\\Users\\ASUS\\OneDrive - sad\\Documents\\Han\\DATN\\PhishGuardVN\\PhishGuardVN_TD\\models\\text_comparison\\xlmr_binary",
+  "versions": {
+    "python": "3.12.10",
+    "scikit_learn": "1.8.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "risk_fusion_status": "not_evaluated_in_this_notebook"
+}

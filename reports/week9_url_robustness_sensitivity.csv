@@ -1,0 +1,9 @@
+original,variant,url,p_phishing,inference_ms
+https://example.com/login,original,https://example.com/login,0.9999058246612549,16.8037999999342
+https://example.com/login,https_scheme,https://example.com/login,0.9999058246612549,14.492000000018379
+https://example.com/login,extra_path,https://example.com/login/account/verify,0.9999866485595703,15.061000000059721
+https://example.com/login,query_added,https://example.com/login?ref=campaign123,0.9999974966049194,15.077100000098653
+http://secure-account.example.org/verify?user=123,original,http://secure-account.example.org/verify?user=123,0.9999977350234985,16.582799999923736
+http://secure-account.example.org/verify?user=123,https_scheme,https://secure-account.example.org/verify?user=123,0.9999908208847046,15.463499999896158
+http://secure-account.example.org/verify?user=123,extra_path,http://secure-account.example.org/verify?user=123/account/verify,0.9999988079071045,14.777200000025914
+http://secure-account.example.org/verify?user=123,query_added,http://secure-account.example.org/verify?user=123&ref=campaign123,0.999998927116394,12.95599999980368

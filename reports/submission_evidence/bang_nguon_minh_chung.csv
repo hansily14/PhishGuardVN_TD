@@ -1,0 +1,9 @@
+﻿nhom,tep_nguon,ton_tai,so_dong_csv,ghi_chu
+SMS binary Test,reports/text_comparison/text_test_comparison.csv,True,2,"Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+SMS binary Validation,reports/text_comparison/text_validation_comparison.csv,True,2,"Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+URL Test,reports/week9_url_test_comparison.csv,True,2,"Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+URL Validation,reports/url_validation_comparison.csv,True,4,"Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+Robustness SMS,reports/week9_text_robustness_sensitivity.csv,True,15,"Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+Robustness URL,reports/week9_url_robustness_sensitivity.csv,True,8,"Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+SMS 3 lớp,reports/research_snapshot/text_3class_results.json,False,,"Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+SE đa nhãn,reports/research_snapshot/se_multilabel_results.json,False,,"Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."

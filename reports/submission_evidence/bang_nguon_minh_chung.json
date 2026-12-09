@@ -1,0 +1,58 @@
+[
+  {
+    "nhom": "SMS binary Test",
+    "tep_nguon": "reports/text_comparison/text_test_comparison.csv",
+    "ton_tai": true,
+    "so_dong_csv": 2,
+    "ghi_chu": "Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+  },
+  {
+    "nhom": "SMS binary Validation",
+    "tep_nguon": "reports/text_comparison/text_validation_comparison.csv",
+    "ton_tai": true,
+    "so_dong_csv": 2,
+    "ghi_chu": "Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+  },
+  {
+    "nhom": "URL Test",
+    "tep_nguon": "reports/week9_url_test_comparison.csv",
+    "ton_tai": true,
+    "so_dong_csv": 2,
+    "ghi_chu": "Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+  },
+  {
+    "nhom": "URL Validation",
+    "tep_nguon": "reports/url_validation_comparison.csv",
+    "ton_tai": true,
+    "so_dong_csv": 4,
+    "ghi_chu": "Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+  },
+  {
+    "nhom": "Robustness SMS",
+    "tep_nguon": "reports/week9_text_robustness_sensitivity.csv",
+    "ton_tai": true,
+    "so_dong_csv": 15,
+    "ghi_chu": "Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+  },
+  {
+    "nhom": "Robustness URL",
+    "tep_nguon": "reports/week9_url_robustness_sensitivity.csv",
+    "ton_tai": true,
+    "so_dong_csv": 8,
+    "ghi_chu": "Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+  },
+  {
+    "nhom": "SMS 3 lớp",
+    "tep_nguon": "reports/research_snapshot/text_3class_results.json",
+    "ton_tai": false,
+    "so_dong_csv": "",
+    "ghi_chu": "Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+  },
+  {
+    "nhom": "SE đa nhãn",
+    "tep_nguon": "reports/research_snapshot/se_multilabel_results.json",
+    "ton_tai": false,
+    "so_dong_csv": "",
+    "ghi_chu": "Không dùng Test để điều chỉnh ngưỡng, alpha hoặc chọn mô hình."
+  }
+]

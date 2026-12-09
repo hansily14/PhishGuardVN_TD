@@ -1,0 +1,56 @@
+{
+  "task": "tri_class_labeled",
+  "source": "data/reviewed/text_3class_labeled.csv",
+  "label_mapping": {
+    "Legitimate": 0,
+    "Spam/Advertisement": 1,
+    "Phishing/Scam": 2
+  },
+  "validation": {
+    "n": 248,
+    "accuracy": 0.8870967741935484,
+    "macro_f1": 0.5988408521303258,
+    "weighted_f1": 0.876244921780257,
+    "confusion_matrix": [
+      [
+        119,
+        12,
+        0
+      ],
+      [
+        10,
+        101,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ]
+    ],
+    "by_class": {
+      "Legitimate": {
+        "precision": 0.8814814814814815,
+        "recall": 0.9083969465648855,
+        "f1": 0.8947368421052632,
+        "support": 131
+      },
+      "Spam/Advertisement": {
+        "precision": 0.8938053097345132,
+        "recall": 0.9099099099099099,
+        "f1": 0.9017857142857143,
+        "support": 111
+      },
+      "Phishing/Scam": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 6
+      }
+    }
+  },
+  "test": null,
+  "test_evaluated": false,
+  "model_dir": "research_completion\\text_3class\\model",
+  "model_source": "FacebookAI/xlm-roberta-base"
+}
