@@ -60,7 +60,7 @@ File optimizer.pt được lưu trữ trên Google Drive do vượt giới hạn
 
 - Tên file: optimizer.pt
 - Dung lượng: 2121.47 MiB
-- Đường dẫn tải: [Đường dẫn Google Drive]
+- Đường dẫn tải: https://drive.google.com/file/d/1VzhsWJfasQLQ6Z8nqg3XBGCs12bwBoWU/view?usp=sharing
 
 ## Hướng dẫn sử dụng
 
