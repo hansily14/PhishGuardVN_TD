@@ -7,3 +7,4 @@
 *.zip filter=lfs diff=lfs merge=lfs -text
 *.parquet filter=lfs diff=lfs merge=lfs -text
 models/text_comparison/xlmr_binary/model.safetensors filter=lfs diff=lfs merge=lfs -text
+models/text_comparison/xlmr_binary/training_args.bin filter=lfs diff=lfs merge=lfs -text
