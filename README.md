@@ -53,3 +53,20 @@ Bản báo cáo được cung cấp có log `9 passed, 1 warning`; đây là k�
 
 ## CSDL SQLite
 Tệp dữ liệu thật dưới `instance/` phải được giữ riêng và KHÔNG commit. Hãy cung cấp tệp schema `.sql` hoặc mã khởi tạo từ `phishguard/database.py` sau khi xác nhận nguồn đầy đủ; tài khoản demo tự tạo trên máy của người chấm.
+
+# Tài nguyên bổ sung - Checkpoint 430
+
+File optimizer.pt được lưu trữ trên Google Drive do vượt giới hạn dung lượng Git LFS.
+
+- Tên file: optimizer.pt
+- Dung lượng: 2121.47 MiB
+- Đường dẫn tải: [Đường dẫn Google Drive]
+
+## Hướng dẫn sử dụng
+
+1. Tải file optimizer.pt từ đường dẫn trên.
+2. Đặt file vào thư mục:
+
+`models/text_comparison/trainer_runs/checkpoint-430/`
+
+File này phục vụ việc khôi phục trạng thái bộ tối ưu khi tiếp tục huấn luyện mô hình XLM-RoBERTa. Không bắt buộc tải nếu chỉ thực hiện dự đoán bằng mô hình đã huấn luyện.
