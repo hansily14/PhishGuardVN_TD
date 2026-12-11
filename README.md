@@ -1,57 +1,64 @@
-# PhishGuardVN — Hướng dẫn tái lập dự án
+# PhishGuardVN — Hệ thống kiểm tra và báo cáo lừa đảo
 
-> Đây là README hướng dẫn được biên soạn từ cấu trúc tệp và báo cáo đã có. **Chưa xác nhận chạy lại toàn bộ mã nguồn trong bản ZIP cung cấp** do bản ZIP có các entry trùng/lỗi cấu trúc. Để đưa lên GitHub, dùng thư mục nguồn gốc trên máy đã được kiểm tra, KHÔNG upload ZIP hiện tại nguyên trạng.
+Đồ án tốt nghiệp: prototype hỗ trợ kiểm tra SMS, URL khả nghi, báo cáo số điện thoại/URL/tài khoản ngân hàng, tra cứu báo cáo, lịch sử kiểm tra và quản trị người dùng, duyệt báo cáo, thống kê.
 
-## Công nghệ
-Python 3.12, FastAPI, SQLite, scikit-learn, XGBoost, SHAP; giao diện HTML/CSS/JS. Phiên bản thư viện được khóa trong `requirements.txt`.
+## Công nghệ và môi trường
+Windows, Python 3.12, FastAPI, SQLite, scikit-learn, XGBoost, SHAP, HTML/CSS/JavaScript. Cài các thư viện theo requirements.txt; các nhánh nghiên cứu XLM-RoBERTa cần requirements_xlmr.txt và PyTorch phù hợp CPU/CUDA. Không cần MySQL hay môi trường ảo của tác giả.
 
-## Cấu trúc thư mục
-````
-PhishGuardVN_TD/
-  phishguard/        # api.py, engine.py, database.py, features.py, signals.py, security.py, training.py
-  web/               # index.html, app.js, style.css
-  models/            # các artifact mô hình được phép phân phối và manifest
-  notebooks/         # notebook tuần 5-10
-  scripts/           # tiện ích huấn luyện/sửa mô hình
-  reports/           # số liệu Test/Validation, kiểm thử chức năng, SHAP
-  docs/              # API, kiến trúc và mô tả dữ liệu
-  requirements.txt
-  start.bat
-````
-
-## Cài đặt trên Windows (PowerShell)
-````powershell
+## Tải và chạy trên Windows (PowerShell)
+Cài Git, Git LFS và Python 3.12 trước khi thực hiện:
+```powershell
+git lfs install
+git clone https://github.com/hansily14/PhishGuardVN_TD.git
 cd PhishGuardVN_TD
+git lfs pull
+git lfs fsck
 py -3.12 -m venv .venv312
 .\.venv312\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv312\Scripts\python.exe -m uvicorn phishguard.api:app --host 127.0.0.1 --port 8000
-````
-Mở `http://127.0.0.1:8000` sau khi kiểm tra ứng dụng đã khởi động thành công.
+```
+Mở http://127.0.0.1:8000. Không dùng bản ZIP GitHub thay cho clone nếu chưa xác nhận các đối tượng LFS đã được tải. Nếu Git LFS báo lỗi dung lượng/băng thông, liên hệ tác giả để lấy tài nguyên được phép phân phối.
 
-## Tạo tài khoản Admin
-````powershell
+## Tài khoản và cơ sở dữ liệu
+SQLite tự tạo instance/phishguard.db khi ứng dụng khởi tạo. Đăng ký User qua giao diện. Tạo Admin trong terminal khác tại thư mục gốc:
+```powershell
 .\.venv312\Scripts\python.exe -m phishguard.create_admin
-````
-Nhập tài khoản và mật khẩu riêng (ít nhất 10 ký tự). **Không có mật khẩu quản trị mặc định được công bố.** Tạo tài khoản User kiểm thử qua giao diện đăng ký.
+```
+Mật khẩu tối thiểu 10 ký tự; không công bố tài khoản mặc định. Xem [cơ sở dữ liệu và cấu hình](docs/DATABASE.md).
 
-## Kiểm thử
-````powershell
+## Cấu trúc
+| Đường dẫn | Nội dung |
+|---|---|
+| phishguard/ | API, engine, đặc trưng, xác thực, SQLite, huấn luyện |
+| web/ | HTML, CSS, JavaScript |
+| models/ | Mô hình triển khai, manifest và nhánh so sánh văn bản |
+| data/ | SMS, manifest chia tập, dữ liệu gán nhãn |
+| notebooks/ | Notebook huấn luyện và đánh giá |
+| scripts/ | Kiểm tra, huấn luyện, xuất minh chứng |
+| research_completion*/ | Nhánh nghiên cứu bổ sung |
+| reports/ | Kết quả thực nghiệm đã lưu |
+| tests/ | Kiểm thử |
+| docs/ | Kiến trúc, API, dữ liệu và bàn giao |
+
+## Dữ liệu và mô hình
+- [Nguồn dữ liệu, vị trí và tái lập](docs/DATASET.md).
+- [Danh mục mô hình và tài nguyên còn thiếu](docs/MODELS.md).
+- [Checkpoint 430: tải optimizer.pt](models/text_comparison/trainer_runs/checkpoint-430/README.md).
+- [API](docs/API.md), [kiến trúc](docs/KIEN_TRUC.md).
+
+Engine web dùng TF-IDF + Logistic Regression nhị phân (Legitimate/Spam–Scam), XGBoost URL và các mô hình SE nhãn yếu. Các nhánh XLM-RoBERTa ba lớp và SE đa nhãn là nghiên cứu riêng, chưa tích hợp vào engine. Fusion hiện là proxy, alpha=1.0 trong manifest, không phải xác suất phishing đã được hiệu chuẩn trên tập ghép cặp gold. Không tuyên bố kết quả nghiên cứu ba lớp là kết quả của website.
+
+## Huấn luyện và kiểm thử
+Notebook chạy từ thư mục gốc hoặc notebooks/. Chỉ bật huấn luyện khi có dữ liệu gốc và đã sao lưu artifact; không chọn tham số trên Test. Xem DATASET.md.
+```powershell
+.\.venv312\Scripts\python.exe -m pip install -r requirements_xlmr.txt
+```
+Cài torch theo https://pytorch.org/get-started/locally/ nếu chạy nhánh XLM-RoBERTa. Các lệnh nghiên cứu tham khảo CHAY_1_KIEM_TRA.ps1, CHAY_2_HUAN_LUYEN.ps1, CHAY_3_TEST_SAU_KHI_CHOT.ps1. Lệnh huấn luyện có thể ghi đè kết quả nếu dùng cùng thư mục output; chỉ chạy trên bản sao.
+
+```powershell
 .\.venv312\Scripts\python.exe -m pytest -q
-````
-Bản báo cáo được cung cấp có log `9 passed, 1 warning`; đây là kết quả đã lưu, **không phải kết quả kiểm thử vừa chạy lại**.
+```
+Xem [checklist bàn giao](docs/SUBMISSION.md). Kết quả cũ trong reports/ là minh chứng lưu trữ, không phải xác nhận bản clone hiện tại đã chạy thành công. Chỉ công bố trạng thái hoàn tất sau khi kiểm tra thực tế.
 
-## Dữ liệu, mô hình và kết quả
-- `notebooks/Tuan_5_URL_LR_XGBoost.ipynb`: huấn luyện URL
-- `notebooks/Tuan_6_SE_Risk_Fusion.ipynb`: nhãn yếu SE và thử nghiệm fusion proxy
-- `notebooks/Tuan_9_Danh_gia_thuc_nghiem.ipynb`, `Tuan_10_Danh_gia_thuc_nghiem.ipynb`: đánh giá, kiểm thử và báo cáo
-- `reports/week9_url_test_metrics.json`: Test URL độc lập, 34.017 mẫu; XGBoost F1 = 0.9734258507
-- `reports/week9_execution_status.json`: trạng thái các nhánh chưa đánh giá
-- `reports/tests.txt`: ghi nhận kiểm thử đã lưu
-- `models/`: chỉ đưa mô hình được phép công khai và đã xác minh tính tương thích với môi trường
-
-**Cảnh báo học thuật:** Text là nhị phân Legitimate/Spam–Scam; SE dùng nhãn quy tắc; fusion alpha=1.0 trong đánh giá proxy; không có checkpoint XLM-RoBERTa ba lớp và không có gold-validation cho fusion phishing.
-
-## CSDL SQLite
-Tệp dữ liệu thật dưới `instance/` phải được giữ riêng và KHÔNG commit. Hãy cung cấp tệp schema `.sql` hoặc mã khởi tạo từ `phishguard/database.py` sau khi xác nhận nguồn đầy đủ; tài khoản demo tự tạo trên máy của người chấm.
-
-
+## Bảo mật
+Prototype chạy localhost. Không commit mật khẩu, phiên đăng nhập, CSDL thật hoặc dữ liệu định danh cá nhân. Các URL mẫu có thể độc hại; không truy cập chúng bằng trình duyệt.
