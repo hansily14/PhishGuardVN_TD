@@ -57,3 +57,25 @@ Thumbs.db
 
 # Exclude oversized optimizer
 models/text_comparison/trainer_runs/**/optimizer.pt
+
+# Allow exported research weights (Git LFS)
+!models/text_comparison/xlmr_binary/model.safetensors
+!models/text_comparison/xlmr_binary/training_args.bin
+!research_completion/text_3class/model/model.safetensors
+!research_completion_weighted/text_3class/model/model.safetensors
+!research_completion_se/se_multilabel/model/model.safetensors
+
+# Keep caches and local databases private even within checkpoint paths
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+instance/
+*.db-wal
+*.db-shm
+*.sqlite3-wal
+*.sqlite3-shm
+**/optimizer.pt
