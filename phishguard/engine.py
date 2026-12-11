@@ -18,7 +18,7 @@ class Engine:
         classes=list(getattr(self.text, 'classes_', []))
         if set(classes) != {0,1}:
             raise ValueError(f'Text model classes must be 0/1, got {classes!r}.')
-        if self.manifest.get('text_model') != 'TFIDF_LR_source_binary':
+        if self.manifest.get('text_model') not in {'TFIDF_LR_source_binary', 'TFIDF_LR_source_binary_repaired'}:
             raise ValueError('Manifest text model type does not match the binary Engine.')
         self.se=joblib.load(directory/'se_models.joblib')
         self.background=joblib.load(directory/'url_background.joblib')
