@@ -49,3 +49,9 @@ upload/
 *.tmp
 Thumbs.db
 .DS_Store
+
+# XLM-RoBERTa training checkpoints
+models/text_comparison/trainer_runs/
+
+# Allow trained XLM-RoBERTa model
+!models/text_comparison/xlmr_binary/model.safetensors
