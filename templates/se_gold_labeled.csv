@@ -1,1 +1,3 @@
-sample_id,group_id,split,label_status,text,impersonation,urgency_fear,reward_benefit,sensitive_info,financial_request,link_login_install
+version https://git-lfs.github.com/spec/v1
+oid sha256:e5a9b3f6e7f082015b8dd6f1783da2b5a4a20e214d68621b84d2ec2392fea9dc
+size 137

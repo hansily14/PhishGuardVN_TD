@@ -1,1 +1,3 @@
-sample_id,group_id,split,label_status,text,url,y_phishing,p_text_phishing,p_url_phishing
+version https://git-lfs.github.com/spec/v1
+oid sha256:dbf9e020d3d06eba45f6f9b1ca65201ef6a702943ba3a5c7c5fe22b6fcb75a77
+size 89

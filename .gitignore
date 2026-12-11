@@ -23,6 +23,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Databases
 *.db
@@ -41,3 +43,9 @@ upload/
 *.bin
 *.pt
 *.pth
+
+# Temporary files
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
