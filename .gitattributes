@@ -10,3 +10,6 @@ models/text_comparison/xlmr_binary/model.safetensors filter=lfs diff=lfs merge=l
 models/text_comparison/xlmr_binary/training_args.bin filter=lfs diff=lfs merge=lfs -text
 models/text_comparison/trainer_runs/checkpoint-430/model.safetensors filter=lfs diff=lfs merge=lfs -text
 models/text_comparison/trainer_runs/checkpoint-430/training_args.bin filter=lfs diff=lfs merge=lfs -text
+research_completion/text_3class/model/model.safetensors filter=lfs diff=lfs merge=lfs -text
+research_completion_weighted/text_3class/model/model.safetensors filter=lfs diff=lfs merge=lfs -text
+research_completion_se/se_multilabel/model/model.safetensors filter=lfs diff=lfs merge=lfs -text
