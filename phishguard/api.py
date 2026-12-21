@@ -3,7 +3,6 @@ import json
 import os
 import re
 import secrets
-import sqlite3
 import time
 import threading
 from collections import defaultdict, deque
@@ -14,7 +13,7 @@ from fastapi import FastAPI, Depends, HTTPException, Request, Response, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
-from .database import connection, initialize
+from .database_neon import connection, initialize, IntegrityError
 from .security import password_hash, password_matches, token_hash, normalize_phone, normalize_bank_account
 from .features import normalize_url
 from .engine import Engine
@@ -103,7 +102,7 @@ def create_app(db_path=None,engine=None):
         try:
             with connection(db_path) as db:
                 cur=db.execute('INSERT INTO users(username,password_hash,role) VALUES(?,?,?)',(body.username.lower(),password_hash(body.password),'user'));audit(db,cur.lastrowid,'register')
-        except sqlite3.IntegrityError:raise HTTPException(409,'Tên đăng nhập đã được sử dụng.')
+        except IntegrityError:raise HTTPException(409,'Tên đăng nhập đã được sử dụng.')
         return {'message':'Tạo tài khoản thành công. Bạn có thể đăng nhập.'}
     @app.post('/api/auth/login')
     def login(body:Credentials,request:Request,response:Response):
@@ -162,7 +161,7 @@ def create_app(db_path=None,engine=None):
         try:
             with connection(db_path) as db:
                 cur=db.execute('INSERT INTO reports(user_id,target_type,target,description) VALUES(?,?,?,?)',(user['id'],body.target_type,normalized,body.description.strip()));audit(db,user['id'],'report_created',cur.lastrowid)
-        except sqlite3.IntegrityError:raise HTTPException(409,'Bạn đã báo cáo đối tượng này. Hãy chỉnh sửa báo cáo hiện có.')
+        except IntegrityError:raise HTTPException(409,'Bạn đã báo cáo đối tượng này. Hãy chỉnh sửa báo cáo hiện có.')
         return {'id':cur.lastrowid,'status':'pending','version':1}
     @app.get('/api/reports')
     def my_reports(offset:int=Query(0,ge=0),limit:int=Query(20,ge=1,le=100),user=Depends(current)):
@@ -175,10 +174,10 @@ def create_app(db_path=None,engine=None):
         try:
             with connection(db_path) as db:
                 own_report(db,rid,user)
-                cur=db.execute("UPDATE reports SET target_type=?,target=?,description=?,status='pending',admin_note='',version=version+1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND version=?",(body.target_type,normalized,body.description.strip(),rid,body.version))
+                cur=db.execute("UPDATE reports SET target_type=?,target=?,description=?,status='pending',admin_note='',version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND version=?",(body.target_type,normalized,body.description.strip(),rid,body.version))
                 if not cur.rowcount:raise HTTPException(409,'Báo cáo đã thay đổi. Tải lại trước khi sửa.')
                 audit(db,user['id'],'report_edited_reset_pending',rid)
-        except sqlite3.IntegrityError:raise HTTPException(409,'Đã có báo cáo của bạn cho đối tượng này.')
+        except IntegrityError:raise HTTPException(409,'Đã có báo cáo của bạn cho đối tượng này.')
         return {'id':rid,'status':'pending','version':body.version+1}
     @app.delete('/api/reports/{rid}')
     def withdraw(rid:int,user=Depends(current)):
@@ -201,7 +200,7 @@ def create_app(db_path=None,engine=None):
     @app.post('/api/admin/reports/{rid}/moderate')
     def moderate(rid:int,body:Moderation,user=Depends(admin)):
         with connection(db_path) as db:
-            cur=db.execute("UPDATE reports SET status=?,admin_note=?,version=version+1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND deleted=0 AND version=?",(body.status,body.note,rid,body.version))
+            cur=db.execute("UPDATE reports SET status=?,admin_note=?,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND deleted=0 AND version=?",(body.status,body.note,rid,body.version))
             if not cur.rowcount:raise HTTPException(409,'Báo cáo đã thay đổi hoặc bị xóa. Tải lại trước khi duyệt.')
             audit(db,user['id'],'report_'+body.status,rid,body.note)
         return {'message':'Đã cập nhật trạng thái.'}
@@ -226,14 +225,31 @@ def create_app(db_path=None,engine=None):
             db.execute('DELETE FROM sessions WHERE user_id=?',(uid,));audit(db,user['id'],'user_updated',uid,json.dumps(body.model_dump()))
         return {'message':'Đã cập nhật tài khoản và thu hồi các phiên đăng nhập cũ.'}
     def statistics(uid,period):
-        fmt={'day':'%Y-%m-%d','week':'%Y-W%W','month':'%Y-%m'}[period]
+        trunc={'day':'day','week':'week','month':'month'}[period]
+        pattern={'day':'YYYY-MM-DD','week':'IYYY-"W"IW','month':'YYYY-MM'}[period]
         clause='' if uid is None else ' AND user_id=?';args=[] if uid is None else [uid]
         cutoff=(datetime.now(timezone.utc)-timedelta(days=365)).isoformat()
         with connection(db_path) as db:
-            totals={'checks':db.execute('SELECT count(*) FROM checks WHERE 1=1'+clause,args).fetchone()[0],'alerts':db.execute('SELECT count(*) FROM checks WHERE alert=1'+clause,args).fetchone()[0],'reports':db.execute('SELECT count(*) FROM reports WHERE deleted=0'+clause,args).fetchone()[0],'pending':db.execute("SELECT count(*) FROM reports WHERE deleted=0 AND status='pending'"+clause,args).fetchone()[0]}
-            check_series=db.execute(f"SELECT strftime('{fmt}',created_at,'+7 hours') bucket,count(*) total,sum(alert) alerts FROM checks WHERE created_at>=?{clause} GROUP BY bucket ORDER BY bucket",[cutoff,*args]).fetchall()
-            report_series=db.execute(f"SELECT strftime('{fmt}',created_at,'+7 hours') bucket,count(*) total,sum(status='approved') approved FROM reports WHERE deleted=0 AND created_at>=?{clause} GROUP BY bucket ORDER BY bucket",[cutoff,*args]).fetchall()
-        return {'totals':totals,'checks':[dict(x) for x in check_series],'reports':[dict(x) for x in report_series],'period':period,'timezone':'Asia/Ho_Chi_Minh','range_days':365,'week_definition':'Monday-based SQLite %W (week 00 possible)'}
+            totals={
+                'checks':db.execute('SELECT count(*) FROM checks WHERE 1=1'+clause,args).fetchone()[0],
+                'alerts':db.execute('SELECT count(*) FROM checks WHERE alert=1'+clause,args).fetchone()[0],
+                'reports':db.execute('SELECT count(*) FROM reports WHERE deleted=0'+clause,args).fetchone()[0],
+                'pending':db.execute("SELECT count(*) FROM reports WHERE deleted=0 AND status='pending'"+clause,args).fetchone()[0]
+            }
+            check_sql=f"""SELECT to_char(date_trunc('{trunc}',created_at AT TIME ZONE 'Asia/Ho_Chi_Minh'),'{pattern}') bucket,
+                count(*) total, count(*) FILTER (WHERE alert=1) alerts
+                FROM checks WHERE created_at>=?{clause}
+                GROUP BY bucket ORDER BY bucket"""
+            report_sql=f"""SELECT to_char(date_trunc('{trunc}',created_at AT TIME ZONE 'Asia/Ho_Chi_Minh'),'{pattern}') bucket,
+                count(*) total, count(*) FILTER (WHERE status='approved') approved
+                FROM reports WHERE deleted=0 AND created_at>=?{clause}
+                GROUP BY bucket ORDER BY bucket"""
+            check_series=db.execute(check_sql,[cutoff,*args]).fetchall()
+            report_series=db.execute(report_sql,[cutoff,*args]).fetchall()
+        return {'totals':totals,'checks':[dict(x) for x in check_series],
+                'reports':[dict(x) for x in report_series],'period':period,
+                'timezone':'Asia/Ho_Chi_Minh','range_days':365,
+                'week_definition':'ISO Monday-based PostgreSQL week'}
     @app.get('/api/stats')
     def stats(period:Literal['day','week','month']='day',user=Depends(current)):return statistics(user['id'],period)
     @app.get('/api/admin/stats')
